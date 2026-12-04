@@ -197,6 +197,7 @@ export function ElishaPortfolio() {
             slug={activeCaseStudySlug}
             isDark={isDark}
             onClose={closeCaseStudy}
+            onOpenCaseStudy={openCaseStudy}
           />
         )}
       </AnimatePresence>

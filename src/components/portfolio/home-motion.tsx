@@ -1,18 +1,14 @@
 import { useRef, type CSSProperties, type PointerEvent, type ReactNode } from "react";
+import { useScrollProgress, type ScrollOffset } from "@/components/portfolio/scroll-container";
 import {
   motion,
   useReducedMotion,
-  useScroll,
   useSpring,
   useTransform,
   type MotionValue,
 } from "framer-motion";
 import type { LucideIcon } from "lucide-react";
 import { cn } from "@/lib/utils";
-
-/* Scroll offsets read as "[target edge] [viewport edge]", so motion is a pure
-   function of scroll position: it plays going down and rewinds going up. */
-type ScrollOffset = NonNullable<Parameters<typeof useScroll>[0]>["offset"];
 
 /* ── Pill button: magnetic pull, a fill that spreads from the cursor, a looping arrow ── */
 
@@ -162,7 +158,7 @@ export function ScrubIn({
 }) {
   const reduceMotion = useReducedMotion();
   const ref = useRef<HTMLDivElement>(null);
-  const { scrollYProgress } = useScroll({ target: ref, offset });
+  const { scrollYProgress } = useScrollProgress(ref, offset);
   const y = useTransform(scrollYProgress, [0, 1], [distance, 0]);
   const opacity = useTransform(scrollYProgress, [0, 1], [0, 1]);
   return (
@@ -172,7 +168,7 @@ export function ScrubIn({
   );
 }
 
-function ScrubWord({
+export function ScrubWord({
   progress,
   range,
   from,
@@ -217,7 +213,7 @@ export function ScrubWords({
 }) {
   const reduceMotion = useReducedMotion();
   const ref = useRef<HTMLSpanElement>(null);
-  const { scrollYProgress } = useScroll({ target: ref, offset });
+  const { scrollYProgress } = useScrollProgress(ref, offset);
   const words = text.split(" ");
 
   if (reduceMotion) {
