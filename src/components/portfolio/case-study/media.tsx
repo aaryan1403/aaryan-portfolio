@@ -14,6 +14,7 @@ export function ZoomableScreenshot({
   ringClassName = "focus-visible:ring-[#3B6FD4]",
   className,
   imageClassName,
+  hint = true,
 }: {
   src: string;
   alt: string;
@@ -21,6 +22,8 @@ export function ZoomableScreenshot({
   className?: string;
   /** Crops the inline preview (e.g. a fixed aspect); the enlarged view always shows the whole image. */
   imageClassName?: string;
+  /** The "Tap to zoom" badge on phones; off for thumbnails too small to carry it. */
+  hint?: boolean;
 }) {
   const [open, setOpen] = useState(false);
   const closeRef = useRef<HTMLButtonElement>(null);
@@ -42,10 +45,12 @@ export function ZoomableScreenshot({
         className={cn("relative block w-full rounded-xl overflow-hidden cursor-zoom-in focus-visible:outline-none focus-visible:ring-2", ringClassName, className)}
       >
         <img src={src} alt={alt} loading="lazy" decoding="async" className={cn("w-full object-cover", imageClassName)} />
-        <span className="sm:hidden absolute bottom-2 right-2 flex items-center gap-1.5 rounded-full bg-black/65 px-2.5 py-1 text-[11px] text-white/90 backdrop-blur-sm">
+{hint && (
+                  <span className="sm:hidden absolute bottom-2 right-2 flex items-center gap-1.5 rounded-full bg-black/65 px-2.5 py-1 text-[11px] text-white/90 backdrop-blur-sm">
           <Maximize2 className="h-3 w-3" />
           Tap to zoom
         </span>
+        )}
       </button>
       {createPortal(
         <AnimatePresence>

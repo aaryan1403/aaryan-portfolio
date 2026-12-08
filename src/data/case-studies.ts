@@ -1,5 +1,7 @@
-import xarissDashboard from "@/assets/projects/Shots XARISS.jpeg";
+import xarissDashboard from "@/assets/projects/Shots XARISS v2.jpg";
 import cpiRecording from "@/assets/video/cpi-recording.mp4";
+import xarissRecording from "@/assets/video/xariss-recording.mp4";
+import xarissRecordingPoster from "@/assets/video/xariss-recording-poster.jpg";
 import cpiRecordingPoster from "@/assets/video/cpi-recording-poster.jpg";
 import cpiCover from "@/assets/projects/Shots CPI.png";
 import yifCover from "@/assets/projects/Shots Member Login.jpeg";
@@ -12,6 +14,13 @@ import xarissExperiences from "@/assets/projects/xariss-experiences.png";
 import xarissInbox from "@/assets/projects/xariss-inbox.png";
 import xarissStoreDashboard from "@/assets/projects/xariss-store-dashboard.png";
 import xarissManageExperiences from "@/assets/projects/xariss-manage-experiences.png";
+import xarissV2BrandDashboard from "@/assets/projects/xariss-v2-brand-dashboard.webp";
+import xarissV2StoreDashboard from "@/assets/projects/xariss-v2-store-dashboard.webp";
+import xarissV2ExperienceAnalytics from "@/assets/projects/xariss-v2-experience-analytics.webp";
+import xarissV2Inbox from "@/assets/projects/xariss-v2-inbox.webp";
+import xarissV2ManageExperiences from "@/assets/projects/xariss-v2-manage-experiences.webp";
+import xarissV2ContentLibrary from "@/assets/projects/xariss-v2-content-library.webp";
+import xarissV2Settings from "@/assets/projects/xariss-v2-settings.webp";
 import yifBefore from "@/assets/projects/yif-before.png";
 import yifAfter from "@/assets/projects/yif-after.png";
 import yifScreenLoginLight from "@/assets/projects/yif-screen-login-light.png";
@@ -99,6 +108,8 @@ export type ContentBlock =
       decisions: string[];
     }
   | { type: "decision"; number: string; title: string; body: string }
+  /** Small, zoomable thumbnails of superseded screens, kept to show how the design changed. */
+  | { type: "earlier-screens"; items: { image: string; label: string }[] }
   | { type: "stats-grid"; items: { value: string; label: string }[] }
   | { type: "callout"; text: string }
   | { type: "reflection"; heading: string; items: string[] }
@@ -255,8 +266,8 @@ const xarissCaseStudy: CaseStudyData = {
   subtitle:
     "Designing an enterprise analytics and operations platform for luxury brand partnerships. From a blank brief to a full 7-screen high-fidelity prototype.",
   coverImage: xarissDashboard,
-  demoVideo: "/xariss-demo.mp4",
-  demoPoster: "/xariss-demo-poster.jpg",
+  demoVideo: xarissRecording,
+  demoPoster: xarissRecordingPoster,
   accentColor: "#1a2744",
   accentColorDark: "#3B6FD4",
   role: "UX Designer (Solo)",
@@ -575,7 +586,7 @@ const xarissCaseStudy: CaseStudyData = {
           title: "Brand Owner Dashboard",
           question:
             "Is my partnership performing, and which store is responsible for the gap?",
-          image: xarissDashboardPreview,
+          image: xarissV2BrandDashboard,
           decisionsHeading: "WHY THIS UX WORKS",
           decisions: [
             "Partners had no self-serve visibility. Performance data lived in internal XARISS reports that partners had to request and wait for. This dashboard replaces that dependency entirely.",
@@ -587,7 +598,7 @@ const xarissCaseStudy: CaseStudyData = {
           number: "02",
           title: "Store Manager Dashboard",
           question: "What do I need to act on today?",
-          image: xarissStoreDashboard,
+          image: xarissV2StoreDashboard,
           decisionsHeading: "WHY THIS UX WORKS",
           decisions: [
             "Same shell, same nav, but every metric is scoped to one store and one day. KPIs show today's bookings, today's enquiries, today's revenue — not last month's trends. Replaces the spreadsheet Store Managers were maintaining between walk-in customers.",
@@ -600,7 +611,7 @@ const xarissCaseStudy: CaseStudyData = {
           title: "Experience Analytics",
           question:
             "Why is this experience's conversion collapsing, and what specifically broke?",
-          image: xarissExperiences,
+          image: xarissV2ExperienceAnalytics,
           decisionsHeading: "WHY THIS UX WORKS",
           decisions: [
             "Five-stage conversion funnel with drop-off rates color-coded between stages — green for normal, amber for elevated, red for critical. Partners used to see a booking number and have no idea where demand was being lost.",
@@ -613,7 +624,7 @@ const xarissCaseStudy: CaseStudyData = {
           title: "Customers / Inquiry Inbox",
           question:
             "Who needs a response right now, and what do I know about them before I reply?",
-          image: xarissInbox,
+          image: xarissV2Inbox,
           decisionsHeading: "WHY THIS UX WORKS",
           decisions: [
             "Three-panel layout — thread list, message detail, guest profile. Store Managers were answering enquiries blind, with no context on who the customer was or what they'd booked before. Now the guest's booking history, lifetime value, and cancellation rate are visible before they even read the message.",
@@ -626,7 +637,7 @@ const xarissCaseStudy: CaseStudyData = {
           title: "Experiences Module",
           question:
             "Which of my experiences need attention, and what kind of attention do they need?",
-          image: xarissManageExperiences,
+          image: xarissV2ManageExperiences,
           decisions: [
             "Grid/table view with classification badges and content health bars communicates experience status without requiring the user to read every number.",
             "Red card border on Declining experiences makes the problem visible before the user reads the KPIs.",
@@ -639,7 +650,7 @@ const xarissCaseStudy: CaseStudyData = {
           title: "Content & Media Library",
           question:
             "Is my content fresh, complete, and ready to convert high-intent visitors?",
-          image: undefined,
+          image: xarissV2ContentLibrary,
           decisions: [
             "Stale and missing-alt-text assets are flagged in a section above the main media grid. Alert-first pattern, consistent with the rest of the platform.",
             "Right-hand Content Health panel scores five dimensions with colour-coded sub-scores, then lists specific items requiring attention with direct CTAs.",
@@ -651,7 +662,7 @@ const xarissCaseStudy: CaseStudyData = {
           title: "Settings Module",
           question:
             "How do I configure my account without losing my place in the product?",
-          image: undefined,
+          image: xarissV2Settings,
           decisions: [
             "A secondary navigation rail handles sub-sections instead of the global sidebar, keeping the sidebar at seven items while giving settings the depth it needs.",
             "Notification toggles map directly to the five Partnership Health Score components, creating a clear conceptual link between monitoring and alerting.",
@@ -734,6 +745,34 @@ const xarissCaseStudy: CaseStudyData = {
           items: [
             "The mobile-responsive design was scoped out to maintain prototype fidelity, but store managers are more likely to be on tablet than desktop. A tablet variant would be the highest-priority next iteration.",
             "The onboarding flow for a new brand partner (setting up their first experience, configuring availability, connecting their store) is the missing piece that explains how users actually arrive at this platform.",
+          ],
+        },
+      ],
+    },
+
+    // ── Earlier visual direction ─────────────────────────────────────────────
+    {
+      id: "earlier-direction",
+      number: "",
+      title: "Where the Visuals Started",
+      shortTitle: "Earlier Direction",
+      blocks: [
+        {
+          type: "paragraph",
+          text: "The first version of these screens did its job, but it could have been any analytics dashboard: bright blue buttons, white cards with soft shadows, sans-serif type throughout. Nothing about it said XARISS.",
+        },
+        {
+          type: "paragraph",
+          text: "So I rebuilt every screen on the design system I had created for the XARISS front end: its serif headlines, warm paper background, deep green and fine rules. What each screen does stayed the same. The partner tools now look like **part of the XARISS family**, not a generic template. These were the first versions.",
+        },
+        {
+          type: "earlier-screens",
+          items: [
+            { image: xarissDashboardPreview, label: "Brand Owner Dashboard" },
+            { image: xarissStoreDashboard, label: "Store Manager Dashboard" },
+            { image: xarissExperiences, label: "Experience Analytics" },
+            { image: xarissInbox, label: "Inquiry Inbox" },
+            { image: xarissManageExperiences, label: "Experiences Module" },
           ],
         },
       ],

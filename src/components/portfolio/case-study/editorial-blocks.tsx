@@ -435,7 +435,7 @@ function Screen({ block, total, tone }: { block: Block<"screen">; total: number;
               src={block.image}
               alt={`${block.title} screen`}
               className="rounded-none"
-              ringClassName={tone.isDark ? "focus-visible:ring-[#ff9a62]" : "focus-visible:ring-[#c2410c]"}
+              ringClassName={tone.isDark ? "focus-visible:ring-(--brand)" : "focus-visible:ring-(--brand-ink)"}
             />
           </ClipReveal>
         </div>
@@ -554,7 +554,7 @@ function Figure({ block, tone }: { block: Block<"image">; tone: EditorialTone })
           src={block.src}
           alt={block.alt}
           className="rounded-none"
-          ringClassName={tone.isDark ? "focus-visible:ring-[#ff9a62]" : "focus-visible:ring-[#c2410c]"}
+          ringClassName={tone.isDark ? "focus-visible:ring-(--brand)" : "focus-visible:ring-(--brand-ink)"}
         />
       </ClipReveal>
       {block.caption && <figcaption className={cn("mt-4 text-[14px]", tone.muted)}>{block.caption}</figcaption>}
@@ -769,7 +769,7 @@ function ClosingQuote({ text, tone }: { text: string; tone: EditorialTone }) {
 
 /* ── YIF ──────────────────────────────────────────────────────────────────── */
 
-const RING = { dark: "focus-visible:ring-[#ff9a62]", light: "focus-visible:ring-[#c2410c]" };
+const RING = { dark: "focus-visible:ring-(--brand)", light: "focus-visible:ring-(--brand-ink)" };
 
 function GoalList({ items, tone }: { items: Block<"design-decisions">["items"]; tone: EditorialTone }) {
   return (
@@ -1074,6 +1074,29 @@ function Shot({ block, tone }: { block: Block<"placeholder-image">; tone: Editor
   );
 }
 
+/** Superseded screens, kept small: a row of thumbnails that open full size, so the comparison is there without taking over. */
+function EarlierScreens({ items, tone }: { items: Block<"earlier-screens">["items"]; tone: EditorialTone }) {
+  return (
+    <ul className="grid grid-cols-2 gap-x-4 gap-y-6 sm:grid-cols-3 lg:grid-cols-5">
+      {items.map((item) => (
+        <li key={item.label}>
+          <div className={cn("overflow-hidden rounded-lg border", tone.rule)}>
+            <ZoomableScreenshot
+              src={item.image}
+              alt={`Earlier version of the ${item.label}`}
+              className="rounded-none"
+              imageClassName="aspect-[16/10] object-top"
+              ringClassName={tone.isDark ? RING.dark : RING.light}
+              hint={false}
+            />
+          </div>
+          <p className={cn("mt-2.5 text-[14px] leading-[1.4]", tone.muted)}>{item.label}</p>
+        </li>
+      ))}
+    </ul>
+  );
+}
+
 /* ── The block switch ─────────────────────────────────────────────────────── */
 
 export function EditorialBlock({ block, tone, screenTotal, inGrid = false }: { block: ContentBlock; tone: EditorialTone; screenTotal: number; inGrid?: boolean }) {
@@ -1254,6 +1277,9 @@ export function EditorialBlock({ block, tone, screenTotal, inGrid = false }: { b
 
     case "placeholder-image":
       return <Shot block={block} tone={tone} />;
+
+    case "earlier-screens":
+      return <EarlierScreens items={block.items} tone={tone} />;
 
     default:
       // Blocks no editorial study uses yet draw nothing rather than guess.
