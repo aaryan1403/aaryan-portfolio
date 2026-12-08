@@ -322,7 +322,7 @@ function ContentsBar({ sections, numbers, activeId, tone, onJump }: NavProps) {
 /* ── Sections ─────────────────────────────────────────────────────────────── */
 
 function SectionHeading({ section, tone, id }: { section: CaseStudySection; tone: EditorialTone; id: string }) {
-  // One orange Caveat word on the page, where the data already marks an accent.
+  // One coral Caveat word on the page, where the data already marks an accent.
   const accentPart = section.titleParts?.find((part) => part.accent);
   const accentWord = accentPart?.text.trim().split(" ").pop();
   return (
@@ -538,7 +538,7 @@ export function EditorialCaseStudy({ study, isDark, onClose, onOpenCaseStudy }: 
                     >
                       <span className={cn("block text-[clamp(1.05rem,1.4vw,1.2rem)]", tone.muted)}>Next case study</span>
                       <span className="mt-4 flex items-end justify-between gap-6">
-                        <span className={cn("text-balance text-[clamp(2.5rem,6vw,5rem)] font-medium leading-[0.98] tracking-[-0.04em] transition-colors duration-500", tone.strong, isDark ? "group-hover:text-[#ff9a62]" : "group-hover:text-[#c2410c]")}>
+                        <span className={cn("text-balance text-[clamp(2.5rem,6vw,5rem)] font-medium leading-[0.98] tracking-[-0.04em] transition-colors duration-500", tone.strong, isDark ? "group-hover:text-(--brand)" : "group-hover:text-(--brand-ink)")}>
                           {next.title}
                         </span>
                         <ArrowRight aria-hidden="true" className="mb-2 h-8 w-8 shrink-0 transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:translate-x-2 sm:h-10 sm:w-10" />

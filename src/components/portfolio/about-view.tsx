@@ -9,6 +9,7 @@ import { GridBackground } from "@/components/portfolio/grid-background";
 import { StarField } from "@/components/portfolio/star-field";
 import { LiquidGlassCard } from "@/components/ui/liquid-weather-glass";
 import { GooeyText } from "@/components/ui/gooey-text-morphing";
+import { tools } from "@/components/portfolio/tool-icons";
 
 // ── Types ─────────────────────────────────────────────────────────────────────
 
@@ -17,41 +18,6 @@ type AboutViewProps = { isDark: boolean };
 type TimelineItem = { role: string; company: string; period: string; location: string };
 
 // ── Data ─────────────────────────────────────────────────────────────────────
-
-// Inline SVG data-URIs for icons whose simpleicons CDN slugs are unreliable.
-// The Illustrator icon splits the background rect (fill=none) from the "Ai"
-// glyphs (fill=white) so the orange container colour shows through correctly.
-function svgUri(svg: string) {
-  return `data:image/svg+xml,${encodeURIComponent(svg)}`;
-}
-
-const CHATGPT_ICON = svgUri(
-  `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="white">` +
-  `<path d="M22.282 9.821a5.985 5.985 0 0 0-.516-4.91 6.046 6.046 0 0 0-6.51-2.9A6.065 6.065 0 0 0 4.981 4.18a5.985 5.985 0 0 0-3.998 2.9 6.046 6.046 0 0 0 .743 7.097 5.98 5.98 0 0 0 .51 4.911 6.051 6.051 0 0 0 6.515 2.9A5.985 5.985 0 0 0 13.26 24a6.056 6.056 0 0 0 5.772-4.206 5.99 5.99 0 0 0 3.997-2.9 6.056 6.056 0 0 0-.747-7.073zM13.26 22.43a4.476 4.476 0 0 1-2.876-1.04l.141-.081 4.779-2.758a.795.795 0 0 0 .392-.681v-6.737l2.02 1.168a.071.071 0 0 1 .038.052v5.583a4.504 4.504 0 0 1-4.494 4.494zM3.6 18.304a4.47 4.47 0 0 1-.535-3.014l.142.085 4.783 2.759a.771.771 0 0 0 .78 0l5.843-3.369v2.332a.08.08 0 0 1-.033.062L9.74 19.95a4.5 4.5 0 0 1-6.14-1.646zM2.34 7.896a4.485 4.485 0 0 1 2.366-1.973V11.6a.766.766 0 0 0 .388.676l5.815 3.355-2.02 1.168a.076.076 0 0 1-.071 0l-4.83-2.786A4.504 4.504 0 0 1 2.34 7.872zm16.597 3.855l-5.833-3.387 2.02-1.168a.076.076 0 0 1 .071 0l4.83 2.791a4.494 4.494 0 0 1-.676 8.105v-5.678a.79.79 0 0 0-.412-.663zm2.01-3.023l-.141-.085-4.774-2.782a.776.776 0 0 0-.785 0L9.409 9.23V6.897a.066.066 0 0 1 .028-.061l4.83-2.787a4.5 4.5 0 0 1 6.68 4.66zm-12.64 4.135l-2.02-1.164a.08.08 0 0 1-.038-.057V6.075a4.5 4.5 0 0 1 7.375-3.453l-.142.08L8.704 5.46a.795.795 0 0 0-.393.681zm1.097-2.365l2.602-1.5 2.607 1.5v2.999l-2.597 1.5-2.607-1.5z"/>` +
-  `</svg>`,
-);
-
-const ILLUSTRATOR_ICON = svgUri(
-  `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">` +
-  // background rounded-rect — transparent so the orange container shows through
-  `<path fill="none" d="M7.5 0C3.36 0 0 3.36 0 7.5v9C0 20.64 3.36 24 7.5 24h9c4.14 0 7.5-3.36 7.5-7.5v-9C24 3.36 20.64 0 16.5 0h-9z"/>` +
-  // "A" glyph + crossbar hole
-  `<path fill="white" d="M10 4.2L6.495 15.8H8.41l.865-3.045h3.465l.9 3.045h1.965L11.91 4.2H10zm.96 2.025l1.38 4.995h-2.79l1.41-4.995z` +
-  // "i" dot
-  `M16.575 15.435c-.435 0-.765-.33-.765-.765 0-.42.33-.765.765-.765.45 0 .765.345.765.765 0 .435-.315.765-.765.765z` +
-  // "i" stem
-  `M16.545 12.945h-1.44V8.43h1.44v4.515z"/>` +
-  `</svg>`,
-);
-
-const tools = [
-  { name: "Figma",       iconUrl: "https://cdn.simpleicons.org/figma/FFFFFF",     bg: "#F24E1E" },
-  { name: "Framer",      iconUrl: "https://cdn.simpleicons.org/framer/FFFFFF",    bg: "#0055FF" },
-  { name: "Claude",      iconUrl: "https://cdn.simpleicons.org/anthropic/FFFFFF", bg: "#D97757" },
-  { name: "ChatGPT",     iconUrl: CHATGPT_ICON,                                   bg: "#10A37F" },
-  { name: "Illustrator", iconUrl: ILLUSTRATOR_ICON,                               bg: "#FF9A00" },
-  { name: "Supabase",    iconUrl: "https://cdn.simpleicons.org/supabase/FFFFFF",  bg: "#3ECF8E" },
-];
 
 const workItems: TimelineItem[] = [
   { role: "Product Designer", company: "XARISS Luxury",          period: "Jan 2025 – Present", location: "Dublin" },
@@ -367,7 +333,7 @@ export function AboutView({ isDark }: AboutViewProps) {
 
             <motion.section {...sectionReveal} transition={{ ...sectionReveal.transition, delay: 0.25 }} aria-label="About me">
               <p className={cn("text-[clamp(2.25rem,4vw,3.5rem)] font-medium leading-[1.05] tracking-[-0.03em] text-balance", isDark ? "text-white" : "text-slate-950")}>
-                Hey, it’s <span className="mr-[0.08em] inline-block font-['Caveat'] text-[1.2em] font-semibold leading-none tracking-normal text-[#ff9a62]">lovely</span> to have you here.
+                Hey, it’s <span className="mr-[0.08em] inline-block font-['Caveat'] text-[1.2em] font-semibold leading-none tracking-normal text-(--brand-text)">lovely</span> to have you here.
               </p>
               <div className={cn("mt-8 space-y-5 text-[17px] leading-[1.65]", bodyText)}>
                 <p>
@@ -407,7 +373,7 @@ export function AboutView({ isDark }: AboutViewProps) {
               <ul className="flex flex-wrap gap-x-5 gap-y-4">
                 {tools.map((tool) => (
                   <li key={tool.name} className="flex flex-col items-center gap-1.5">
-                    <span className="flex h-11 w-11 items-center justify-center rounded-xl shadow-md" style={{ backgroundColor: tool.bg }}>
+                    <span className={cn("flex h-11 w-11 items-center justify-center rounded-xl shadow-md ring-1 ring-inset", isDark ? "ring-white/10" : "ring-slate-900/[0.08]")} style={{ backgroundColor: tool.bg }}>
                       <img src={tool.iconUrl} alt="" loading="lazy" decoding="async" className="h-5 w-5" />
                     </span>
                     <span className={cn("text-[12px]", isDark ? "text-white/60" : "text-slate-500")}>{tool.name}</span>

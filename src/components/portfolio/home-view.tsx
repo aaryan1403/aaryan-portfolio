@@ -81,9 +81,9 @@ function MusicToggle({ isDark, isPlaying, onToggle }: { isDark: boolean; isPlayi
     >
       <span className="flex h-5 w-5 items-center justify-center rounded-full bg-gradient-to-br from-blue-200 to-blue-300">
         {isPlaying ? (
-          <Pause className="h-2.5 w-2.5 text-orange-500" />
+          <Pause className="h-2.5 w-2.5 text-(--brand-fill)" />
         ) : (
-          <Play className="ml-[1px] h-2.5 w-2.5 fill-orange-500 text-orange-500" />
+          <Play className="ml-[1px] h-2.5 w-2.5 fill-(--brand-fill) text-(--brand-fill)" />
         )}
       </span>
       Cosmic Music
@@ -426,12 +426,12 @@ export function HomeView({
               <motion.span {...rise(0.28)} className="block text-balance">
                 Now I{" "}
                 <span className="relative mr-[0.1em] inline-block">
-                  <span className="font-['Caveat'] text-[1.2em] font-semibold leading-none tracking-normal text-[#ff9a62]">build</span>
+                  <span className="font-['Caveat'] text-[1.2em] font-semibold leading-none tracking-normal text-(--brand-text)">build</span>
                   <svg aria-hidden="true" viewBox="0 0 200 16" preserveAspectRatio="none" className="absolute -bottom-[0.08em] left-[-4%] h-[0.16em] w-[108%] overflow-visible">
                     <motion.path
                       d="M3 11 C 50 4, 120 3, 197 8"
                       fill="none"
-                      stroke="#ff8a4c"
+                      className="stroke-(--brand-fill)"
                       strokeWidth="5"
                       strokeLinecap="round"
                       initial={reduceMotion ? false : { pathLength: 0 }}
@@ -566,7 +566,7 @@ export function HomeView({
                 from={0}
                 lift
                 offset={["start 96%", "start 66%"]}
-                accent={{ word: "Scale", className: "font-['Caveat'] text-[1.2em] font-semibold leading-none tracking-normal text-[#ff9a62]" }}
+                accent={{ word: "Scale", className: "font-['Caveat'] text-[1.2em] font-semibold leading-none tracking-normal text-(--brand-text)" }}
               />
             </h2>
           </ScrubIn>
@@ -598,7 +598,7 @@ export function HomeView({
                       isDark ? "border-white/15 bg-white/[0.04] text-white/85" : "border-slate-900/12 bg-white/60 text-slate-800",
                     )}
                   >
-                    <span aria-hidden="true" className="font-medium text-[#ff9a62]">+</span>
+                    <span aria-hidden="true" className="font-medium text-(--brand-text)">+</span>
                     more {item}
                   </li>
                 ))}
@@ -679,7 +679,7 @@ export function HomeView({
             <a
               href={`mailto:${email}`}
               className={cn(
-                "relative break-all pb-1 text-[clamp(1.2rem,2.2vw,1.75rem)] after:absolute after:inset-x-0 after:bottom-0 after:h-px after:origin-right after:scale-x-100 after:transition-transform after:duration-500 after:ease-[cubic-bezier(0.16,1,0.3,1)] before:absolute before:inset-x-0 before:bottom-0 before:h-[2px] before:origin-left before:scale-x-0 before:bg-[#ff8a4c] before:transition-transform before:delay-100 before:duration-500 before:ease-[cubic-bezier(0.16,1,0.3,1)] hover:after:scale-x-0 hover:before:scale-x-100",
+                "relative break-all pb-1 text-[clamp(1.2rem,2.2vw,1.75rem)] after:absolute after:inset-x-0 after:bottom-0 after:h-px after:origin-right after:scale-x-100 after:transition-transform after:duration-500 after:ease-[cubic-bezier(0.16,1,0.3,1)] before:absolute before:inset-x-0 before:bottom-0 before:h-[2px] before:origin-left before:scale-x-0 before:bg-(--brand-fill) before:transition-transform before:delay-100 before:duration-500 before:ease-[cubic-bezier(0.16,1,0.3,1)] hover:after:scale-x-0 hover:before:scale-x-100",
                 isDark ? "text-white after:bg-white/30" : "text-slate-900 after:bg-slate-900/25",
               )}
             >

@@ -81,8 +81,8 @@ export function PillButton({
 
   const palette = {
     solid: isDark
-      ? { base: "bg-white text-[#1a1a2e] focus-visible:ring-white/60", fill: "#ff8a4c", hoverText: "" }
-      : { base: "bg-slate-950 text-white focus-visible:ring-slate-900/40", fill: "#ff8a4c", hoverText: "group-hover/pill:text-slate-950 group-focus-visible/pill:text-slate-950" },
+      ? { base: "bg-white text-[#1a1a2e] focus-visible:ring-white/60", fill: "var(--brand-fill)", hoverText: "" }
+      : { base: "bg-slate-950 text-white focus-visible:ring-slate-900/40", fill: "var(--brand-fill)", hoverText: "group-hover/pill:text-slate-950 group-focus-visible/pill:text-slate-950" },
     outline: isDark
       ? { base: "border border-white/20 text-white focus-visible:ring-white/50", fill: "#ffffff", hoverText: "group-hover/pill:text-[#1a1a2e] group-focus-visible/pill:text-[#1a1a2e]" }
       : { base: "border border-slate-900/15 text-slate-900 focus-visible:ring-slate-900/30", fill: "#0f172a", hoverText: "group-hover/pill:text-white group-focus-visible/pill:text-white" },
@@ -208,7 +208,7 @@ export function ScrubWords({
   offset?: ScrollOffset;
   from?: number;
   lift?: boolean;
-  /** One word drawn in a different face, e.g. the orange Caveat accent. */
+  /** One word drawn in a different face, e.g. the coral Caveat accent. */
   accent?: { word: string; className: string };
 }) {
   const reduceMotion = useReducedMotion();

@@ -61,6 +61,29 @@
   --chart-5: oklch(0.769 0.188 70.08);
 }
 
+/* The site's one warm accent, coral. Every accent on the site reads from these.
+   --brand         bright accent on dark surfaces (and the Caveat words at night)
+   --brand-strong  solid chips behind dark text (nav tooltips)
+   --brand-fill    hover fills and drawn underlines
+   --brand-ink     small accent text on the light sky; clears 4.5:1
+   --brand-display large Caveat words and the sun on the light sky
+   --brand-text    resolves to --brand at night and --brand-display by day
+   --trail         cursor trail colour as "r, g, b" */
+:root {
+  --brand: #ff7b6e;
+  --brand-strong: #ff5d4f;
+  --brand-fill: #ff6a5c;
+  --brand-ink: #c4352b;
+  --brand-display: #ff6a5c;
+  --brand-glow: 255 125 110;
+  --brand-text: var(--brand-display);
+  --trail: 255, 93, 79;
+}
+.dark {
+  --brand-text: var(--brand);
+  --trail: 255, 123, 110;
+}
+
 .dark {
   --background: oklch(0.145 0 0);
   --foreground: oklch(0.985 0 0);

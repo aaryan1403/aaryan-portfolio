@@ -51,7 +51,7 @@ function LinkActionButton({ icon, label, href, isDark }: LinkActionButtonProps) 
       <div
         className={cn(
           "pointer-events-none absolute -top-10 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-full px-3 py-1.5 text-[10px] font-extralight tracking-[0.04em] text-slate-950 opacity-0 shadow-lg transition-all duration-200 group-hover:-translate-y-1 group-hover:opacity-100",
-          "bg-[#ff6a3d]",
+          "bg-(--brand-strong)",
         )}
       >
         {label}
@@ -86,7 +86,7 @@ function ActionButton({
       <div
         className={cn(
           "pointer-events-none absolute -top-10 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-full px-3 py-1.5 text-[10px] font-extralight tracking-[0.04em] text-slate-950 opacity-0 shadow-lg transition-all duration-200 group-hover:-translate-y-1 group-hover:opacity-100",
-          "bg-[#ff6a3d]",
+          "bg-(--brand-strong)",
         )}
       >
         {label}

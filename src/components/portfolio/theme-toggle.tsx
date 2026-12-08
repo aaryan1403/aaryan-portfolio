@@ -33,7 +33,7 @@ export function ThemeToggle({ isDark, onToggle }: ThemeToggleProps) {
 
   return (
     <div className="group relative flex items-center justify-center">
-      <div className="pointer-events-none absolute -top-10 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-full bg-[#ff6a3d] px-3 py-1.5 text-[10px] font-extralight tracking-[0.04em] text-slate-950 opacity-0 shadow-lg transition-all duration-200 group-hover:-translate-y-1 group-hover:opacity-100">
+      <div className="pointer-events-none absolute -top-10 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-full bg-(--brand-strong) px-3 py-1.5 text-[10px] font-extralight tracking-[0.04em] text-slate-950 opacity-0 shadow-lg transition-all duration-200 group-hover:-translate-y-1 group-hover:opacity-100">
         {label}
       </div>
       <motion.button
@@ -48,7 +48,7 @@ export function ThemeToggle({ isDark, onToggle }: ThemeToggleProps) {
           "relative inline-flex h-11 w-11 items-center justify-center overflow-hidden rounded-full transition-colors duration-300 focus-visible:outline-none focus-visible:ring-2",
           isDark
             ? "bg-[#a99cff]/[0.14] hover:bg-[#a99cff]/[0.24] focus-visible:ring-white/35"
-            : "bg-[#ff9a62]/[0.16] hover:bg-[#ff9a62]/[0.28] focus-visible:ring-slate-900/18",
+            : "bg-(--brand-display)/16 hover:bg-(--brand-display)/28 focus-visible:ring-slate-900/18",
         )}
       >
         {/* A soft halo in the body's colour: cool moonlight at night, warm sunlight by day. */}
@@ -60,7 +60,7 @@ export function ThemeToggle({ isDark, onToggle }: ThemeToggleProps) {
             opacity: isDark ? 0.55 : 0.75,
             background: isDark
               ? "radial-gradient(circle at 50% 50%, rgba(201,192,255,0.45), transparent 62%)"
-              : "radial-gradient(circle at 50% 50%, rgba(255,170,100,0.55), transparent 62%)",
+              : "radial-gradient(circle at 50% 50%, rgb(var(--brand-glow) / 0.55), transparent 62%)",
           }}
           transition={{ duration: reduceMotion ? 0 : 0.6 }}
         />
@@ -90,7 +90,7 @@ export function ThemeToggle({ isDark, onToggle }: ThemeToggleProps) {
             cx="12"
             cy="12"
             initial={false}
-            animate={{ r: isDark ? 8.5 : 5, fill: isDark ? "#e8e3ff" : "#ff9a62" }}
+            animate={{ r: isDark ? 8.5 : 5, fill: isDark ? "#e8e3ff" : "var(--brand-display)" }}
             transition={transition}
             mask="url(#theme-toggle-moon-mask)"
           />
@@ -101,7 +101,7 @@ export function ThemeToggle({ isDark, onToggle }: ThemeToggleProps) {
               <motion.line
                 x1="12"
                 x2="12"
-                stroke="#ff9a62"
+                className="stroke-(--brand-display)"
                 strokeWidth="2"
                 strokeLinecap="round"
                 initial={false}

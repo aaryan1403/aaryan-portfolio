@@ -5,13 +5,12 @@ const ENABLED_QUERY = "(pointer: fine) and (min-width: 768px) and (prefers-reduc
 // ── Config ────────────────────────────────────────────────────────────────────
 const TRAIL_MS    = 520;
 const SPARKLE_MS  = 300;
-const DARK_COLOR  = "255, 255, 100";   // warm neon yellow (dark theme)
-const LIGHT_COLOR = "140, 120, 255";   // electric blue-purple (light theme)
 const BANDS       = 14;  // more steps = smoother opacity fade
 const SPAWN_EVERY = 2;
 
+// The colour lives in index.css (--trail, "r, g, b") so it follows the theme and the accent.
 function getColor() {
-  return document.documentElement.classList.contains("dark") ? DARK_COLOR : LIGHT_COLOR;
+  return getComputedStyle(document.documentElement).getPropertyValue("--trail").trim() || "255, 123, 110";
 }
 
 type Point   = { x: number; y: number; t: number };
@@ -107,6 +106,7 @@ function CursorTrailCanvas() {
       ctx.clearRect(0, 0, canvas.width, canvas.height);
 
       const pts = points.current;
+      const color = pts.length || sparkles.current.length ? getColor() : "";
 
       // ── Neon stroke — three width layers, each drawn via BANDS sub-paths ──
       // Each sub-path is a smooth continuous bezier from a slice of points.
@@ -114,7 +114,6 @@ function CursorTrailCanvas() {
       // Result: the newest part of the trail is fully opaque; the oldest fades out.
       // Every sub-path is a single stroke call → no visible joints anywhere.
       if (pts.length >= 2) {
-        const color  = getColor();
         const layers = [
           { width: 14,  maxAlpha: 0.07 },  // outer bloom
           { width: 5.5, maxAlpha: 0.24 },  // mid glow
@@ -134,7 +133,7 @@ function CursorTrailCanvas() {
       }
 
       // ── Sparkles ──────────────────────────────────────────────────────────
-      const sparkColor = getColor();
+      const sparkColor = color;
       for (const s of sparkles.current) {
         const age  = now - s.t;
         const life = 1 - age / SPARKLE_MS;

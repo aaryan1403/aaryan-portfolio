@@ -10,8 +10,8 @@ export function editorialTone(isDark: boolean) {
     muted: isDark ? "text-white/[0.58]" : "text-slate-500",
     rule: isDark ? "border-white/[0.12]" : "border-slate-900/10",
     ruleBg: isDark ? "bg-white/[0.12]" : "bg-slate-900/10",
-    accent: isDark ? "#ff9a62" : "#c2410c",
-    accentText: isDark ? "text-[#ff9a62]" : "text-[#c2410c]",
+    accent: isDark ? "var(--brand)" : "var(--brand-ink)",
+    accentText: isDark ? "text-(--brand)" : "text-(--brand-ink)",
     second: isDark ? "#c4b5fd" : "#6d28d9",
   };
 }
